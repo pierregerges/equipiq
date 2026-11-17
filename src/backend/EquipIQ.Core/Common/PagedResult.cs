@@ -6,6 +6,8 @@ public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSi
     public int TotalPages => PageSize == 0 ? 0 : (int)Math.Ceiling(TotalCount / (double)PageSize);
 
     /// <summary>Converts each item (for example entity to DTO), keeping the paging numbers.</summary>
-    public PagedResult<TOut> Map<TOut>(Func<T, TOut> map) =>
-        new(Items.Select(map).ToList(), Page, PageSize, TotalCount);
+    public PagedResult<TOut> Map<TOut>(Func<T, TOut> map)
+    {
+        return new PagedResult<TOut>(Items.Select(map).ToList(), Page, PageSize, TotalCount);
+    }
 } 

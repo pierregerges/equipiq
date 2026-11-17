@@ -1,4 +1,4 @@
-﻿namespace EquipIQ.Core.Common;
+﻿namespace EquipIQ.Core.Common.Interfaces;
 
 /// <summary>
 /// "Save everything that changed, as one all-or-nothing step."

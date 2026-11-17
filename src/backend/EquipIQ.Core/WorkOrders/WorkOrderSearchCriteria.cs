@@ -1,4 +1,6 @@
-﻿namespace EquipIQ.Core.WorkOrders;
+﻿using EquipIQ.Core.Common.Enums;
+
+namespace EquipIQ.Core.WorkOrders;
 
 /// <summary>What the caller wants from the list. Empty filters mean "don't filter on this".</summary>
 public sealed record WorkOrderSearchCriteria(

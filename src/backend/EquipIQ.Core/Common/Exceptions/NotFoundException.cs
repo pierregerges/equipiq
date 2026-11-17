@@ -1,4 +1,4 @@
-﻿namespace EquipIQ.Core.Common;
+﻿namespace EquipIQ.Core.Common.Exceptions;
 
 /// <summary>
 /// Thrown when something the caller asked for does not exist. The API turns it into a 404.

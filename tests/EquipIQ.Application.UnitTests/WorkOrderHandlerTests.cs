@@ -1,11 +1,12 @@
-﻿using EquipIQ.Application.UnitTests.Fakes;
+﻿using EquipIQ.Application.Common;
+using EquipIQ.Application.UnitTests.Fakes;
 using EquipIQ.Application.WorkOrders.CreateWorkOrder;
 using EquipIQ.Application.WorkOrders.DeleteWorkOrder;
 using EquipIQ.Application.WorkOrders.GetWorkOrderById;
 using EquipIQ.Application.WorkOrders.GetWorkOrders;
 using EquipIQ.Application.WorkOrders.UpdateWorkOrder;
-using EquipIQ.Core.Common;
-using EquipIQ.Core.WorkOrders;
+using EquipIQ.Core.Common.Enums;
+using EquipIQ.Core.Common.Exceptions;
 
 namespace EquipIQ.Application.UnitTests;
 

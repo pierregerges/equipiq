@@ -1,5 +1,6 @@
-﻿using EquipIQ.Core.Common;
+﻿using EquipIQ.Core.Common.Exceptions;
 using EquipIQ.Core.WorkOrders;
+
 using Mediator;
 
 namespace EquipIQ.Application.WorkOrders.GetWorkOrderById;

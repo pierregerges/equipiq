@@ -1,4 +1,4 @@
-﻿namespace EquipIQ.Core.Common;
+﻿namespace EquipIQ.Core.Common.Interfaces;
 
 /// <summary>
 /// Marker for "something important happened in the domain".

@@ -1,15 +1,11 @@
 ﻿using EquipIQ.Core.Common;
+using EquipIQ.Core.Common.Enums;
+using EquipIQ.Core.Common.Exceptions;
 
 namespace EquipIQ.Core.WorkOrders;
 
 public sealed class WorkOrder : Entity
 {
-    // Length limits live here so validators and the database can reuse them.
-    public const int TitleMaxLength = 200;
-    public const int DescriptionMaxLength = 4000;
-    public const int EquipmentNameMaxLength = 200;
-    public const int CreatedByMaxLength = 256;
-
     // Only EF Core uses this, when it loads a work order from the database.
     private WorkOrder()
     {
@@ -25,14 +21,7 @@ public sealed class WorkOrder : Entity
     public DateTimeOffset CreatedAt { get; private set; }
 
     /// <summary>The only way to make a new work order, so every one starts valid.</summary>
-    public static WorkOrder Create(
-        string title,
-        string description,
-        string equipmentName,
-        WorkOrderPriority priority,
-        string createdBy,
-        bool createdByAgent,
-        DateTimeOffset createdAt)
+    public static WorkOrder Create(string title, string description, string equipmentName, WorkOrderPriority priority, string createdBy, bool createdByAgent, DateTimeOffset createdAt)
     {
         var workOrder = new WorkOrder
         {
@@ -53,11 +42,7 @@ public sealed class WorkOrder : Entity
         return workOrder;
     }
 
-    public void UpdateDetails(
-        string title,
-        string description,
-        string equipmentName,
-        WorkOrderPriority priority)
+    public void UpdateDetails(string title, string description, string equipmentName, WorkOrderPriority priority)
     {
         if (Status is WorkOrderStatus.Completed or WorkOrderStatus.Cancelled)
         {
@@ -86,8 +71,16 @@ public sealed class WorkOrder : Entity
         Status = newStatus;
     }
 
-    private static bool IsTransitionAllowed(WorkOrderStatus from, WorkOrderStatus to) =>
-        (from, to) switch
+    #region Validation helpers
+    // Length limits live here so validators and the database can reuse them.
+    public const int TitleMaxLength = 200;
+    public const int DescriptionMaxLength = 4000;
+    public const int EquipmentNameMaxLength = 200;
+    public const int CreatedByMaxLength = 256;
+
+    private static bool IsTransitionAllowed(WorkOrderStatus from, WorkOrderStatus to)
+    {
+        return (from, to) switch
         {
             (WorkOrderStatus.Open, WorkOrderStatus.InProgress) => true,
             (WorkOrderStatus.Open, WorkOrderStatus.Cancelled) => true,
@@ -95,6 +88,7 @@ public sealed class WorkOrder : Entity
             (WorkOrderStatus.InProgress, WorkOrderStatus.Cancelled) => true,
             _ => false
         };
+    }
 
     private static string RequireText(string value, string fieldName, int maxLength)
     {
@@ -122,4 +116,5 @@ public sealed class WorkOrder : Entity
 
         return priority;
     }
+    #endregion
 }

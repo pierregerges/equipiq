@@ -1,4 +1,5 @@
-﻿using EquipIQ.Core.WorkOrders;
+﻿using EquipIQ.Core.Common.Enums;
+
 using Mediator;
 
 namespace EquipIQ.Application.WorkOrders.UpdateWorkOrder;

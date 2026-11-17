@@ -1,4 +1,4 @@
-﻿using EquipIQ.Core.WorkOrders;
+﻿using EquipIQ.Core.Common.Enums;
 
 namespace EquipIQ.Application.WorkOrders;
 

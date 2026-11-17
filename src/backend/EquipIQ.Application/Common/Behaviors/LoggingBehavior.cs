@@ -1,7 +1,11 @@
 ﻿using System.Diagnostics;
-using EquipIQ.Core.Common;
+
+using EquipIQ.Core.Common.Exceptions;
+
 using FluentValidation;
+
 using Mediator;
+
 using Microsoft.Extensions.Logging;
 
 namespace EquipIQ.Application.Common.Behaviors;
@@ -15,15 +19,11 @@ namespace EquipIQ.Application.Common.Behaviors;
 /// <remarks>
 /// The where TMessage : IMessage and <TMessage, TResponse> parts just mean “this works for any command or query, whatever its type.” 
 /// That’s why a single class covers everything.
-public sealed class LoggingBehavior<TMessage, TResponse>(
-    ILogger<LoggingBehavior<TMessage, TResponse>> logger)
-    : IPipelineBehavior<TMessage, TResponse>
+public sealed class LoggingBehavior<TMessage, TResponse>(ILogger<LoggingBehavior<TMessage, TResponse>> logger)
+    : IPipelineBehavior<TMessage, TResponse> 
     where TMessage : IMessage
 {
-    public async ValueTask<TResponse> Handle(
-        TMessage message,
-        MessageHandlerDelegate<TMessage, TResponse> next,
-        CancellationToken cancellationToken)
+    public async ValueTask<TResponse> Handle(TMessage message, MessageHandlerDelegate<TMessage, TResponse> next, CancellationToken cancellationToken)
     {
         var messageName = typeof(TMessage).Name;
         var startedAt = Stopwatch.GetTimestamp();

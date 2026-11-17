@@ -1,4 +1,5 @@
-﻿using EquipIQ.Core.Common;
+﻿using EquipIQ.Core.Common.Enums;
+using EquipIQ.Core.Common.Exceptions;
 using EquipIQ.Core.WorkOrders;
 
 namespace EquipIQ.Core.UnitTests;
@@ -8,10 +9,12 @@ public sealed class WorkOrderTests
 {
     private static readonly DateTimeOffset Now = new(2026, 11, 13, 12, 0, 0, TimeSpan.Zero);
 
-    private static WorkOrder CreateValidWorkOrder() =>
-        WorkOrder.Create(
+    private static WorkOrder CreateValidWorkOrder()
+    {
+        return WorkOrder.Create(
             "Ventilator error E12", "Screen shows E12 on startup.", "Ventilator V200",
             WorkOrderPriority.High, "tech@example.com", false, Now);
+    }
 
     [TestMethod]
     public void Create_WithValidData_BuildsAnOpenWorkOrderAndRaisesAnEvent()

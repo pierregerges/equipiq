@@ -1,4 +1,5 @@
 ﻿using EquipIQ.Core.Common;
+using EquipIQ.Core.Common.Enums;
 using EquipIQ.Core.WorkOrders;
 using Mediator;
 

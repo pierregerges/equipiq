@@ -1,4 +1,4 @@
-﻿using EquipIQ.Core.Common;
+﻿using EquipIQ.Core.Common.Interfaces;
 
 namespace EquipIQ.Application.UnitTests.Fakes;
 

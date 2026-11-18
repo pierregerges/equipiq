@@ -5,8 +5,8 @@ using EquipIQ.Application.WorkOrders.DeleteWorkOrder;
 using EquipIQ.Application.WorkOrders.GetWorkOrderById;
 using EquipIQ.Application.WorkOrders.GetWorkOrders;
 using EquipIQ.Application.WorkOrders.UpdateWorkOrder;
-using EquipIQ.Core.Common.Enums;
 using EquipIQ.Core.Common.Exceptions;
+using EquipIQ.Core.WorkOrders.Enums;
 
 namespace EquipIQ.Application.UnitTests;
 

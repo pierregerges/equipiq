@@ -1,6 +1,6 @@
 ﻿using EquipIQ.Core.Common;
-using EquipIQ.Core.Common.Enums;
 using EquipIQ.Core.Common.Exceptions;
+using EquipIQ.Core.WorkOrders.Enums;
 
 namespace EquipIQ.Core.WorkOrders;
 

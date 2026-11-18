@@ -1,6 +1,7 @@
 ﻿using EquipIQ.Core.Common;
-using EquipIQ.Core.Common.Enums;
 using EquipIQ.Core.WorkOrders;
+using EquipIQ.Core.WorkOrders.Enums;
+
 using Mediator;
 
 namespace EquipIQ.Application.WorkOrders.GetWorkOrders;

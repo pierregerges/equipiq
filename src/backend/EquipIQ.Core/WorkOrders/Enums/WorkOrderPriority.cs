@@ -1,4 +1,4 @@
-﻿namespace EquipIQ.Core.Common.Enums;
+﻿namespace EquipIQ.Core.WorkOrders.Enums;
 
 public enum WorkOrderPriority
 {

@@ -1,5 +1,5 @@
-﻿using EquipIQ.Core.Common.Enums;
-using EquipIQ.Core.Common.Interfaces;
+﻿using EquipIQ.Core.Common.Interfaces;
+using EquipIQ.Core.WorkOrders.Enums;
 
 namespace EquipIQ.Core.WorkOrders;
 

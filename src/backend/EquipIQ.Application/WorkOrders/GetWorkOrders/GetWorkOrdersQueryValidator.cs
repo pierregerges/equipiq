@@ -16,5 +16,7 @@ public sealed class GetWorkOrdersQueryValidator : AbstractValidator<GetWorkOrder
 
         RuleFor(query => query.Status).IsInEnum().When(query => query.Status.HasValue);
         RuleFor(query => query.Priority).IsInEnum().When(query => query.Priority.HasValue);
+
+        RuleFor(query => query.Page).InclusiveBetween(1, 100_000);
     }
 }

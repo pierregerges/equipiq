@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using EquipIQ.Application.Common.DomainEvents;
+using EquipIQ.Core.Common.Interfaces;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
@@ -15,6 +14,13 @@ public sealed class EquipIQDbContextFactory : IDesignTimeDbContextFactory<EquipI
             .UseSqlServer("Server=localhost;Database=EquipIQ_DesignTime;Trusted_Connection=True;TrustServerCertificate=True")
             .Options;
 
-        return new EquipIQDbContext(options);
+        return new EquipIQDbContext(options, new NoDomainEventDispatcher());
+    }
+
+    // The migration tools never save data, so there is nothing to announce.
+    private sealed class NoDomainEventDispatcher : IDomainEventDispatcher
+    {
+        public Task DispatchAsync(IEnumerable<IDomainEvent> domainEvents, CancellationToken cancellationToken)
+            => Task.CompletedTask;
     }
 }

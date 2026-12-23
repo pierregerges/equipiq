@@ -8,6 +8,10 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
@@ -16,7 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EquipIQ.Application\EquipIQ.Application.csproj" />
-    <ProjectReference Include="..\EquipIQ.Infrastructure\EquipIQ.Infrastructure.Sql.csproj" />
+    <ProjectReference Include="..\EquipIQ.Infrastructure.Sql\EquipIQ.Infrastructure.Sql.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,13 +1,18 @@
+using System.Text.Json.Serialization;
 using EquipIQ.Api.ErrorHandling;
 using EquipIQ.Application;
 using EquipIQ.Application.Common.Behaviors;
 using EquipIQ.Infrastructure.Sql;
+
 using Mediator;
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter())); 
+
 builder.Services.AddOpenApi();
 
 // --- NEW: EquipIQ services ---

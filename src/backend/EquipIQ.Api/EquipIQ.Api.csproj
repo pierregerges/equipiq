@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\EquipIQ.Application\EquipIQ.Application.csproj" />
     <ProjectReference Include="..\EquipIQ.Infrastructure.Sql\EquipIQ.Infrastructure.Sql.csproj" />
   </ItemGroup>

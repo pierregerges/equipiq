@@ -1,3 +1,4 @@
+using EquipIQ.Api.ErrorHandling;
 using EquipIQ.Application;
 using EquipIQ.Application.Common.Behaviors;
 using EquipIQ.Infrastructure.Sql;
@@ -13,6 +14,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 builder.Services.AddMediator((MediatorOptions options) =>
 {
     // Scoped, because the handlers use the database, which lives for one request.
@@ -25,6 +29,9 @@ builder.Services.AddMediator((MediatorOptions options) =>
 // --- end of new code ---
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

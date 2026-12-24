@@ -1,10 +1,28 @@
+using EquipIQ.Application;
+using EquipIQ.Application.Common.Behaviors;
+using EquipIQ.Infrastructure.Sql;
+using Mediator;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// --- NEW: EquipIQ services ---
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddMediator((MediatorOptions options) =>
+{
+    // Scoped, because the handlers use the database, which lives for one request.
+    options.ServiceLifetime = ServiceLifetime.Scoped;
+
+    // The first one listed runs first (outermost): logging wraps validation,
+    // so a rejected request is logged too.
+    options.PipelineBehaviors = [typeof(LoggingBehavior<,>), typeof(ValidationBehavior<,>)];
+});
+// --- end of new code ---
 
 var app = builder.Build();
 
